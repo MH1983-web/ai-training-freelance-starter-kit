@@ -35,6 +35,9 @@ function render() {
 
 byId("exercise-form").addEventListener("submit", (event) => {
   event.preventDefault();
+  // Do not duplicate a recorded task if the form is submitted again by a
+  // keyboard or accessibility interaction after feedback is already visible.
+  if (attempts.some((attempt) => attempt.task_id === dataset.tasks[index].id)) return;
   const choice = document.querySelector('input[name="decision"]:checked');
   const rationale = byId("reason").value.trim();
   if (!choice || rationale.length < 30) {
@@ -72,6 +75,8 @@ function updateProgress() {
 }
 
 byId("next").addEventListener("click", () => {
+  const current = attempts.find((attempt) => attempt.task_id === dataset.tasks[index].id);
+  if (!current?.self_reviewed) return;
   if (index + 1 < dataset.tasks.length) {
     index += 1;
     byId("reason").readOnly = false;
@@ -86,7 +91,9 @@ byId("next").addEventListener("click", () => {
 
 byId("export").addEventListener("click", () => {
   const content = {schema: "ai-training-practice-submission-v1", practice_only: true,
-    task_set: dataset.schema, completed_tasks: attempts.length, total_tasks: dataset.tasks.length,
+    task_set: dataset.schema, attempted_tasks: attempts.length,
+    completed_tasks: attempts.filter((attempt) => attempt.self_reviewed).length,
+    total_tasks: dataset.tasks.length,
     boundary: "Label matches are not an assessment of rationale quality, employability, or client readiness.", attempts};
   const blob = new Blob([JSON.stringify(content, null, 2)], {type: "application/json"});
   const url = URL.createObjectURL(blob);
