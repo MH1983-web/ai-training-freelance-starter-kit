@@ -17,6 +17,8 @@ Maintained by [Mohammad M Haque](https://github.com/MH1983-web). Independent edu
 
 **GitHub displays HTML source rather than running it. Download and open the file locally.** Do not paste client work into the workbook. Progress is kept only in the open tab's memory; reloading or closing resets it. The exported JSON is your record; this version does not import saved progress.
 
+Exports distinguish attempted tasks from completed tasks. A task counts as completed only after its self-review checkbox is ticked; this records your self-review, not an independent quality assessment.
+
 If you prefer a spreadsheet or JavaScript is disabled, use [exercises.json](exercises.json), [practice-record.csv](practice-record.csv), and the [manual practice method](LEARN.md#practice-without-the-app).
 
 ## What you will learn
