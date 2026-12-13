@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VJ6lIgHWMfvUplcFs61/4RxZeh/U9awAYWBzRDmqgUA='; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Tj0tyimP4Fj8v67dKDoGk8zck7MSZSOmg0UrRN5RSOw='; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'">
 <title>AI Training Work — Beginner Practice Workbook</title>
 <style>
 :root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#162a40;font:17px/1.65 system-ui,sans-serif}header{background:#142b40;color:#fff;padding:32px max(24px,calc((100% - 1160px)/2))}header small{color:#b6daed;letter-spacing:.12em}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;max-width:780px;margin:16px 0}header p{max-width:770px;color:#dbe6ef}main{max-width:1160px;margin:30px auto;padding:0 24px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px}aside,article{background:#fff;border:1px solid #d9e1e9;border-radius:18px;padding:25px;margin-bottom:24px}h2{line-height:1.25;font-size:1.6rem}h3{font-size:1.1rem}p,li{overflow-wrap:anywhere}ol{padding-left:24px}a{color:#075b87}button{font:inherit;border-radius:9px;border:1px solid #a9bdcc;padding:11px 18px;background:#fff;color:#16364c;cursor:pointer}button.primary{background:#075b87;color:white;border-color:#075b87}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e3a30d;outline-offset:3px}fieldset{border:0;padding:0;margin:20px 0}fieldset label{display:block;padding:11px 14px;border:1px solid #c8d5df;margin:8px 0;border-radius:9px}textarea{display:block;width:100%;min-height:140px;padding:14px;border:1px solid #a9bdcc;border-radius:9px;font:inherit}.evidence{white-space:pre-wrap;background:#f0f5f9;border-left:4px solid #3c88ab;padding:20px}.tag{font-size:.8rem;color:#125d7e;text-transform:uppercase;letter-spacing:.09em;font-weight:700}.feedback{background:#edf6f2;border:1px solid #b4d8c5;padding:20px;border-radius:10px;margin:20px 0}.muted{color:#4e6477;font-size:.9rem}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.review{display:block;margin:18px 0}footer{max-width:1160px;margin:20px auto;padding:24px;color:#526777;font-size:.9rem}[hidden]{display:none!important}@media(max-width:800px){main{display:block}header{padding:28px 24px}aside,article{padding:20px}}
@@ -46,6 +46,9 @@ function render() {
 
 byId("exercise-form").addEventListener("submit", (event) => {
   event.preventDefault();
+  // Do not duplicate a recorded task if the form is submitted again by a
+  // keyboard or accessibility interaction after feedback is already visible.
+  if (attempts.some((attempt) => attempt.task_id === dataset.tasks[index].id)) return;
   const choice = document.querySelector('input[name="decision"]:checked');
   const rationale = byId("reason").value.trim();
   if (!choice || rationale.length < 30) {
@@ -83,6 +86,8 @@ function updateProgress() {
 }
 
 byId("next").addEventListener("click", () => {
+  const current = attempts.find((attempt) => attempt.task_id === dataset.tasks[index].id);
+  if (!current?.self_reviewed) return;
   if (index + 1 < dataset.tasks.length) {
     index += 1;
     byId("reason").readOnly = false;
@@ -97,7 +102,9 @@ byId("next").addEventListener("click", () => {
 
 byId("export").addEventListener("click", () => {
   const content = {schema: "ai-training-practice-submission-v1", practice_only: true,
-    task_set: dataset.schema, completed_tasks: attempts.length, total_tasks: dataset.tasks.length,
+    task_set: dataset.schema, attempted_tasks: attempts.length,
+    completed_tasks: attempts.filter((attempt) => attempt.self_reviewed).length,
+    total_tasks: dataset.tasks.length,
     boundary: "Label matches are not an assessment of rationale quality, employability, or client readiness.", attempts};
   const blob = new Blob([JSON.stringify(content, null, 2)], {type: "application/json"});
   const url = URL.createObjectURL(blob);
