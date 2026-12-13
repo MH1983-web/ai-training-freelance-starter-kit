@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+artifacts/
+reports/
+my-ai-training-practice*.json
+client-data/
+private-work/
+.env
+.env.*
+*.key
+*.pem
+*.log
