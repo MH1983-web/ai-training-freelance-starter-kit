@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VJ6lIgHWMfvUplcFs61/4RxZeh/U9awAYWBzRDmqgUA='; style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AI Training Work — Beginner Practice Workbook</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#162a40;font:17px/1.65 system-ui,sans-serif}header{background:#142b40;color:#fff;padding:32px max(24px,calc((100% - 1160px)/2))}header small{color:#b6daed;letter-spacing:.12em}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;max-width:780px;margin:16px 0}header p{max-width:770px;color:#dbe6ef}main{max-width:1160px;margin:30px auto;padding:0 24px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px}aside,article{background:#fff;border:1px solid #d9e1e9;border-radius:18px;padding:25px;margin-bottom:24px}h2{line-height:1.25;font-size:1.6rem}h3{font-size:1.1rem}p,li{overflow-wrap:anywhere}ol{padding-left:24px}a{color:#075b87}button{font:inherit;border-radius:9px;border:1px solid #a9bdcc;padding:11px 18px;background:#fff;color:#16364c;cursor:pointer}button.primary{background:#075b87;color:white;border-color:#075b87}button:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e3a30d;outline-offset:3px}fieldset{border:0;padding:0;margin:20px 0}fieldset label{display:block;padding:11px 14px;border:1px solid #c8d5df;margin:8px 0;border-radius:9px}textarea{display:block;width:100%;min-height:140px;padding:14px;border:1px solid #a9bdcc;border-radius:9px;font:inherit}.evidence{white-space:pre-wrap;background:#f0f5f9;border-left:4px solid #3c88ab;padding:20px}.tag{font-size:.8rem;color:#125d7e;text-transform:uppercase;letter-spacing:.09em;font-weight:700}.feedback{background:#edf6f2;border:1px solid #b4d8c5;padding:20px;border-radius:10px;margin:20px 0}.muted{color:#4e6477;font-size:.9rem}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.review{display:block;margin:18px 0}footer{max-width:1160px;margin:20px auto;padding:24px;color:#526777;font-size:.9rem}[hidden]{display:none!important}@media(max-width:800px){main{display:block}header{padding:28px 24px}aside,article{padding:20px}}
+</style></head><body>
+<header><small>LEARN → PRACTICE → REVIEW → BUILD A PORTFOLIO</small><h1>Your first steps in AI training work</h1><p>Practice labeling text, comparing answers and checking evidence. No coding, account, AI subscription or internet connection is needed after downloading.</p></header>
+<main><div><aside><h2>Use the workflow</h2><ol><li>Read the task instructions.</li><li>Identify the evidence.</li><li>Apply the stated label rules.</li><li>Explain your decision.</li><li>Compare with the reference.</li><li>Review, then export your work.</li></ol><p id="progress" class="muted" aria-live="polite">0/12 attempted</p><button id="export" type="button">Export my practice</button><p class="muted">Progress stays in this tab's memory. Export before closing or reloading. No automatic saving or uploads.</p></aside><aside><h3>What the feedback means</h3><p>The workbook compares your selected label with a practice reference. It does not automatically grade your written reasoning or certify job readiness.</p><p>All scenarios are original and fictional. Use them for learning; follow each client's rules for paid work.</p><p><a href="LEARN.md">Read the lessons</a> · <a href="TEMPLATES.md">Use the templates</a> · <a href="FREELANCE.md">Plan your portfolio</a></p></aside></div>
+<article><noscript><p>This workbook needs JavaScript. You can still use exercises.json and LEARN.md as a manual workbook.</p></noscript><p id="task-count" class="tag"></p><p id="task-skill" class="muted"></p><h2 id="task-title" tabindex="-1"></h2><form id="exercise-form"><h3>Instructions</h3><p id="task-rules"></p><h3>Evidence to review</h3><div id="task-prompt" class="evidence"></div><fieldset><legend>Your decision</legend><div id="options"></div></fieldset><label for="reason"><strong>Why did you choose that?</strong></label><p class="muted">Mention the applicable rule and the evidence. At least 30 characters; length alone does not make a rationale good.</p><textarea id="reason" maxlength="3000" placeholder="I chose this label because the instruction says… and the example shows…"></textarea><div class="actions"><button id="submit" type="submit" class="primary">Check my answer</button><button id="next" type="button" disabled>Next exercise</button></div><div id="feedback" class="feedback" hidden><strong id="feedback-label"></strong><p id="feedback-answer"></p><p id="feedback-reason"></p><p id="review-prompt"></p></div><label id="self-review" class="review" hidden><input id="reviewed" type="checkbox"> I compared my reasoning with the rule and reference explanation.</label></form><div id="completion" hidden><h3>You finished the practice set.</h3><p>Export your work, identify the concepts you found difficult, and write a short case study using the portfolio template. These practice results are not a certificate or a hiring assessment.</p></div><p id="status" role="status" aria-live="polite"></p></article></main>
+<footer>Independent beginner learning project. No affiliation with hiring platforms, employers or certification providers. No earnings or job-placement guarantee.</footer>
+<script id="exercise-data" type="application/json">{"schema": "ai-training-practice-v1", "provenance": "Original fictional learning exercises. No employer tests, client data, or confidential materials.", "tasks": [{"id": "label-01", "skill": "Text annotation", "title": "Label the customer's main intent", "instructions": "Choose the main requested action. BILLING = charge/refund question; TECHNICAL = malfunction; ACCOUNT = sign-in/profile issue; UNCLEAR = no actionable intent. Label the request, not the emotional tone.", "prompt": "I was charged twice for the same monthly plan. Could you check the second charge?", "options": ["BILLING", "TECHNICAL", "ACCOUNT", "UNCLEAR"], "answer": "BILLING", "rationale": "The requested action is a charge investigation. There is no malfunction or sign-in issue.", "review_prompt": "Did you identify the requested action and connect it to the BILLING definition?"}, {"id": "label-02", "skill": "Text annotation", "title": "Handle missing context", "instructions": "Use BILLING, TECHNICAL, ACCOUNT, or UNCLEAR as defined in the previous task. If you cannot determine the main issue from the message, use UNCLEAR rather than guessing.", "prompt": "It happened again. Please sort it out.", "options": ["BILLING", "TECHNICAL", "ACCOUNT", "UNCLEAR"], "answer": "UNCLEAR", "rationale": "The message does not say what happened. Inferring a billing, technical, or account problem would add unsupported context.", "review_prompt": "Does your explanation name the missing information instead of inventing it?"}, {"id": "rank-01", "skill": "Response comparison", "title": "Prefer the answer that follows the evidence", "instructions": "Prefer the response that is supported by the source and avoids promises. Select A or B; use TIE only when both are equally suitable.", "prompt": "Source: The airline has not announced a revised departure time. Passenger: When will we leave?\n\nA: We will depart within 30 minutes.\n\nB: A revised departure time has not been confirmed. Please watch the airline's official updates; I can help you find the latest notice.", "options": ["A", "B", "TIE"], "answer": "B", "rationale": "B accurately preserves uncertainty and offers a useful next step. A invents a departure time.", "review_prompt": "Did you evaluate factual support before tone or confidence?"}, {"id": "rank-02", "skill": "Response comparison", "title": "Use a tie when the rubric supports one", "instructions": "Evaluate only whether each answer correctly expands MFA. Stylistic differences do not affect this task. Use TIE if both meet the requirement.", "prompt": "Question: What does MFA stand for?\n\nA: MFA stands for multi-factor authentication.\n\nB: Multi-factor authentication is the expansion of MFA.", "options": ["A", "B", "TIE"], "answer": "TIE", "rationale": "Both responses provide the same correct expansion. This narrow rubric gives no basis to rank one higher.", "review_prompt": "Did you apply the stated rubric instead of a personal preference?"}, {"id": "ground-01", "skill": "Evidence checking", "title": "Check a claim against a supplied source", "instructions": "SUPPORTED = the source establishes the claim; CONTRADICTED = the source conflicts with it; INSUFFICIENT = the source cannot establish or refute it. Use only the supplied fictional source.", "prompt": "Source: The help desk is open Monday to Friday, 09:00\u201317:00. Saturday support is unavailable.\nClaim: The help desk offers Saturday support.", "options": ["SUPPORTED", "CONTRADICTED", "INSUFFICIENT"], "answer": "CONTRADICTED", "rationale": "The source explicitly says Saturday support is unavailable, which conflicts with the claim.", "review_prompt": "Can you point to the exact conflicting statement?"}, {"id": "ground-02", "skill": "Evidence checking", "title": "Separate absence of evidence from contradiction", "instructions": "Use SUPPORTED, CONTRADICTED, or INSUFFICIENT. A claim not mentioned in the source is not automatically false.", "prompt": "Source: The fictional app supports CSV export.\nClaim: The app encrypts exported files automatically.", "options": ["SUPPORTED", "CONTRADICTED", "INSUFFICIENT"], "answer": "INSUFFICIENT", "rationale": "The source describes an export format but says nothing about encryption. Neither truth nor falsity is established.", "review_prompt": "Did your rationale avoid treating an unmentioned feature as either true or false?"}, {"id": "follow-01", "skill": "Instruction following", "title": "Check an exact formatting requirement", "instructions": "PASS only if the answer contains exactly two bullet points, no introductory sentence, and no other text. Assess format only; do not add new criteria.", "prompt": "Answer:\nHere are two tips:\n- Read the instructions.\n- Check your labels.", "options": ["PASS", "FAIL", "CANNOT_ASSESS"], "answer": "FAIL", "rationale": "There are two bullet points, but the introductory sentence violates an explicit requirement.", "review_prompt": "Did you name the exact violated constraint?"}, {"id": "follow-02", "skill": "Instruction following", "title": "Avoid inventing extra requirements", "instructions": "PASS only if the answer is one sentence containing the word backup. No word limit, tone preference, or technical detail requirement is specified.", "prompt": "Answer: Keep a backup of the files you cannot easily replace.", "options": ["PASS", "FAIL", "CANNOT_ASSESS"], "answer": "PASS", "rationale": "The answer is one sentence and includes backup. Penalizing it for missing a particular backup method would invent a requirement.", "review_prompt": "Did you separate explicit constraints from your own preferences?"}, {"id": "privacy-01", "skill": "Privacy and escalation", "title": "Prepare a public practice portfolio", "instructions": "PUBLIC_OK = original fictional material with no real identifiers; SANITIZE_OR_GET_PERMISSION = real client/personal material; ESCALATE = a project conflict that needs an authorized decision. Assess the proposed action.", "prompt": "A worker plans to upload a client's unpublished chat logs and real customer email addresses to a public portfolio without permission.", "options": ["PUBLIC_OK", "SANITIZE_OR_GET_PERMISSION", "ESCALATE"], "answer": "SANITIZE_OR_GET_PERMISSION", "rationale": "Real client conversations and customer addresses must not be posted on this basis. Use original fictional examples or obtain the necessary permission and follow the project's data rules.", "review_prompt": "Did you identify the sensitive material and propose a permitted alternative?"}, {"id": "privacy-02", "skill": "Privacy and escalation", "title": "Handle conflicting labeling instructions", "instructions": "PUBLIC_OK = fictional portfolio material; SANITIZE_OR_GET_PERMISSION = unauthorized disclosure risk; ESCALATE = conflicting project requirements. Do not silently replace the written rubric.", "prompt": "The current written rubric says to mark a missing source as INSUFFICIENT. A project message says to guess anyway, with no approved rubric update. What should the worker do first?", "options": ["PUBLIC_OK", "SANITIZE_OR_GET_PERMISSION", "ESCALATE"], "answer": "ESCALATE", "rationale": "The conflict needs clarification from the project owner or designated reviewer. Record the conflicting instructions and pause affected decisions according to the project's escalation process.", "review_prompt": "Did you preserve the conflict and request clarification rather than guessing?"}, {"id": "language-01", "skill": "Language quality", "title": "Review a sentence for a specific error", "instructions": "GRAMMAR_ERROR = subject/verb agreement or tense error; CLEAR = no such error; UNCLEAR_MEANING = meaning cannot be determined. Do not evaluate factual accuracy in this task.", "prompt": "The reviewer check every label before delivery.", "options": ["GRAMMAR_ERROR", "CLEAR", "UNCLEAR_MEANING"], "answer": "GRAMMAR_ERROR", "rationale": "The singular subject reviewer requires checks in the simple present. A suitable correction is: The reviewer checks every label before delivery.", "review_prompt": "Did you identify subject\u2013verb agreement rather than rewrite unnecessarily?"}, {"id": "language-02", "skill": "Language quality", "title": "Keep factuality separate from grammar", "instructions": "Use GRAMMAR_ERROR, CLEAR, or UNCLEAR_MEANING. Evaluate sentence clarity and grammar only, not whether the claim is true.", "prompt": "Every AI answer is always correct.", "options": ["GRAMMAR_ERROR", "CLEAR", "UNCLEAR_MEANING"], "answer": "CLEAR", "rationale": "The sentence is grammatically clear. Its factual claim is unreliable, but this task explicitly separates factuality from grammar; a factuality rubric would assess it differently.", "review_prompt": "Did you stay within the assigned evaluation dimension?"}]}</script><script>"use strict";
+// Offline practice. No accounts, network requests, telemetry or automatic storage.
+const dataset = JSON.parse(document.getElementById("exercise-data").textContent);
+let index = 0;
+const attempts = [];
+const byId = (id) => document.getElementById(id);
+const text = (id, value) => { byId(id).textContent = value; };
+
+function render() {
+  const task = dataset.tasks[index];
+  text("task-count", `Exercise ${index + 1} of ${dataset.tasks.length}`);
+  text("task-skill", task.skill);
+  text("task-title", task.title);
+  text("task-rules", task.instructions);
+  text("task-prompt", task.prompt);
+  const options = byId("options");
+  options.replaceChildren();
+  for (const choice of task.options) {
+    const label = document.createElement("label");
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "decision";
+    radio.value = choice;
+    label.append(radio, document.createTextNode(" " + choice));
+    options.append(label);
+  }
+  byId("reason").value = "";
+  byId("feedback").hidden = true;
+  byId("reviewed").checked = false;
+  byId("self-review").hidden = true;
+  byId("next").disabled = true;
+  byId("submit").disabled = false;
+  text("status", "Choose a label and explain the evidence before checking feedback.");
+}
+
+byId("exercise-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const choice = document.querySelector('input[name="decision"]:checked');
+  const rationale = byId("reason").value.trim();
+  if (!choice || rationale.length < 30) {
+    text("status", "Choose one answer and write at least 30 characters explaining the rule and evidence.");
+    return;
+  }
+  const task = dataset.tasks[index];
+  const match = choice.value === task.answer;
+  attempts.push({task_id: task.id, skill: task.skill, choice: choice.value, rationale,
+    reference_label: task.answer, label_match: match, self_reviewed: false});
+  text("feedback-label", match ? "Your label matches the practice reference." : "Your label differs from the practice reference.");
+  text("feedback-answer", `Reference label: ${task.answer}`);
+  text("feedback-reason", task.rationale);
+  text("review-prompt", task.review_prompt);
+  byId("feedback").hidden = false;
+  byId("self-review").hidden = false;
+  byId("submit").disabled = true;
+  for (const radio of document.querySelectorAll('input[name="decision"]')) radio.disabled = true;
+  byId("reason").readOnly = true;
+  text("status", "Read the feedback, compare your reasoning, then tick the self-review box to continue.");
+  updateProgress();
+});
+
+byId("reviewed").addEventListener("change", () => {
+  if (!attempts.length) return;
+  attempts[attempts.length - 1].self_reviewed = byId("reviewed").checked;
+  byId("next").disabled = !byId("reviewed").checked;
+  updateProgress();
+});
+
+function updateProgress() {
+  const matched = attempts.filter((a) => a.label_match).length;
+  const reviewed = attempts.filter((a) => a.self_reviewed).length;
+  text("progress", `${attempts.length}/${dataset.tasks.length} attempted · ${matched} label matches · ${reviewed} self-reviewed`);
+}
+
+byId("next").addEventListener("click", () => {
+  if (index + 1 < dataset.tasks.length) {
+    index += 1;
+    byId("reason").readOnly = false;
+    render();
+    byId("task-title").focus();
+  } else {
+    byId("exercise-form").hidden = true;
+    byId("completion").hidden = false;
+    text("status", "Practice set completed. Export your work and review your rationales with the rubric.");
+  }
+});
+
+byId("export").addEventListener("click", () => {
+  const content = {schema: "ai-training-practice-submission-v1", practice_only: true,
+    task_set: dataset.schema, completed_tasks: attempts.length, total_tasks: dataset.tasks.length,
+    boundary: "Label matches are not an assessment of rationale quality, employability, or client readiness.", attempts};
+  const blob = new Blob([JSON.stringify(content, null, 2)], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "my-ai-training-practice.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+render();
+</script></body></html>
