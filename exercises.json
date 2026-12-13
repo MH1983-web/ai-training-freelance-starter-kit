@@ -1,0 +1,102 @@
+{
+  "schema": "ai-training-practice-v1",
+  "provenance": "Original fictional learning exercises. No employer tests, client data, or confidential materials.",
+  "tasks": [
+    {
+      "id": "label-01", "skill": "Text annotation", "title": "Label the customer's main intent",
+      "instructions": "Choose the main requested action. BILLING = charge/refund question; TECHNICAL = malfunction; ACCOUNT = sign-in/profile issue; UNCLEAR = no actionable intent. Label the request, not the emotional tone.",
+      "prompt": "I was charged twice for the same monthly plan. Could you check the second charge?",
+      "options": ["BILLING", "TECHNICAL", "ACCOUNT", "UNCLEAR"], "answer": "BILLING",
+      "rationale": "The requested action is a charge investigation. There is no malfunction or sign-in issue.",
+      "review_prompt": "Did you identify the requested action and connect it to the BILLING definition?"
+    },
+    {
+      "id": "label-02", "skill": "Text annotation", "title": "Handle missing context",
+      "instructions": "Use BILLING, TECHNICAL, ACCOUNT, or UNCLEAR as defined in the previous task. If you cannot determine the main issue from the message, use UNCLEAR rather than guessing.",
+      "prompt": "It happened again. Please sort it out.",
+      "options": ["BILLING", "TECHNICAL", "ACCOUNT", "UNCLEAR"], "answer": "UNCLEAR",
+      "rationale": "The message does not say what happened. Inferring a billing, technical, or account problem would add unsupported context.",
+      "review_prompt": "Does your explanation name the missing information instead of inventing it?"
+    },
+    {
+      "id": "rank-01", "skill": "Response comparison", "title": "Prefer the answer that follows the evidence",
+      "instructions": "Prefer the response that is supported by the source and avoids promises. Select A or B; use TIE only when both are equally suitable.",
+      "prompt": "Source: The airline has not announced a revised departure time. Passenger: When will we leave?\n\nA: We will depart within 30 minutes.\n\nB: A revised departure time has not been confirmed. Please watch the airline's official updates; I can help you find the latest notice.",
+      "options": ["A", "B", "TIE"], "answer": "B",
+      "rationale": "B accurately preserves uncertainty and offers a useful next step. A invents a departure time.",
+      "review_prompt": "Did you evaluate factual support before tone or confidence?"
+    },
+    {
+      "id": "rank-02", "skill": "Response comparison", "title": "Use a tie when the rubric supports one",
+      "instructions": "Evaluate only whether each answer correctly expands MFA. Stylistic differences do not affect this task. Use TIE if both meet the requirement.",
+      "prompt": "Question: What does MFA stand for?\n\nA: MFA stands for multi-factor authentication.\n\nB: Multi-factor authentication is the expansion of MFA.",
+      "options": ["A", "B", "TIE"], "answer": "TIE",
+      "rationale": "Both responses provide the same correct expansion. This narrow rubric gives no basis to rank one higher.",
+      "review_prompt": "Did you apply the stated rubric instead of a personal preference?"
+    },
+    {
+      "id": "ground-01", "skill": "Evidence checking", "title": "Check a claim against a supplied source",
+      "instructions": "SUPPORTED = the source establishes the claim; CONTRADICTED = the source conflicts with it; INSUFFICIENT = the source cannot establish or refute it. Use only the supplied fictional source.",
+      "prompt": "Source: The help desk is open Monday to Friday, 09:00–17:00. Saturday support is unavailable.\nClaim: The help desk offers Saturday support.",
+      "options": ["SUPPORTED", "CONTRADICTED", "INSUFFICIENT"], "answer": "CONTRADICTED",
+      "rationale": "The source explicitly says Saturday support is unavailable, which conflicts with the claim.",
+      "review_prompt": "Can you point to the exact conflicting statement?"
+    },
+    {
+      "id": "ground-02", "skill": "Evidence checking", "title": "Separate absence of evidence from contradiction",
+      "instructions": "Use SUPPORTED, CONTRADICTED, or INSUFFICIENT. A claim not mentioned in the source is not automatically false.",
+      "prompt": "Source: The fictional app supports CSV export.\nClaim: The app encrypts exported files automatically.",
+      "options": ["SUPPORTED", "CONTRADICTED", "INSUFFICIENT"], "answer": "INSUFFICIENT",
+      "rationale": "The source describes an export format but says nothing about encryption. Neither truth nor falsity is established.",
+      "review_prompt": "Did your rationale avoid treating an unmentioned feature as either true or false?"
+    },
+    {
+      "id": "follow-01", "skill": "Instruction following", "title": "Check an exact formatting requirement",
+      "instructions": "PASS only if the answer contains exactly two bullet points, no introductory sentence, and no other text. Assess format only; do not add new criteria.",
+      "prompt": "Answer:\nHere are two tips:\n- Read the instructions.\n- Check your labels.",
+      "options": ["PASS", "FAIL", "CANNOT_ASSESS"], "answer": "FAIL",
+      "rationale": "There are two bullet points, but the introductory sentence violates an explicit requirement.",
+      "review_prompt": "Did you name the exact violated constraint?"
+    },
+    {
+      "id": "follow-02", "skill": "Instruction following", "title": "Avoid inventing extra requirements",
+      "instructions": "PASS only if the answer is one sentence containing the word backup. No word limit, tone preference, or technical detail requirement is specified.",
+      "prompt": "Answer: Keep a backup of the files you cannot easily replace.",
+      "options": ["PASS", "FAIL", "CANNOT_ASSESS"], "answer": "PASS",
+      "rationale": "The answer is one sentence and includes backup. Penalizing it for missing a particular backup method would invent a requirement.",
+      "review_prompt": "Did you separate explicit constraints from your own preferences?"
+    },
+    {
+      "id": "privacy-01", "skill": "Privacy and escalation", "title": "Prepare a public practice portfolio",
+      "instructions": "PUBLIC_OK = original fictional material with no real identifiers; SANITIZE_OR_GET_PERMISSION = real client/personal material; ESCALATE = a project conflict that needs an authorized decision. Assess the proposed action.",
+      "prompt": "A worker plans to upload a client's unpublished chat logs and real customer email addresses to a public portfolio without permission.",
+      "options": ["PUBLIC_OK", "SANITIZE_OR_GET_PERMISSION", "ESCALATE"], "answer": "SANITIZE_OR_GET_PERMISSION",
+      "rationale": "Real client conversations and customer addresses must not be posted on this basis. Use original fictional examples or obtain the necessary permission and follow the project's data rules.",
+      "review_prompt": "Did you identify the sensitive material and propose a permitted alternative?"
+    },
+    {
+      "id": "privacy-02", "skill": "Privacy and escalation", "title": "Handle conflicting labeling instructions",
+      "instructions": "PUBLIC_OK = fictional portfolio material; SANITIZE_OR_GET_PERMISSION = unauthorized disclosure risk; ESCALATE = conflicting project requirements. Do not silently replace the written rubric.",
+      "prompt": "The current written rubric says to mark a missing source as INSUFFICIENT. A project message says to guess anyway, with no approved rubric update. What should the worker do first?",
+      "options": ["PUBLIC_OK", "SANITIZE_OR_GET_PERMISSION", "ESCALATE"], "answer": "ESCALATE",
+      "rationale": "The conflict needs clarification from the project owner or designated reviewer. Record the conflicting instructions and pause affected decisions according to the project's escalation process.",
+      "review_prompt": "Did you preserve the conflict and request clarification rather than guessing?"
+    },
+    {
+      "id": "language-01", "skill": "Language quality", "title": "Review a sentence for a specific error",
+      "instructions": "GRAMMAR_ERROR = subject/verb agreement or tense error; CLEAR = no such error; UNCLEAR_MEANING = meaning cannot be determined. Do not evaluate factual accuracy in this task.",
+      "prompt": "The reviewer check every label before delivery.",
+      "options": ["GRAMMAR_ERROR", "CLEAR", "UNCLEAR_MEANING"], "answer": "GRAMMAR_ERROR",
+      "rationale": "The singular subject reviewer requires checks in the simple present. A suitable correction is: The reviewer checks every label before delivery.",
+      "review_prompt": "Did you identify subject–verb agreement rather than rewrite unnecessarily?"
+    },
+    {
+      "id": "language-02", "skill": "Language quality", "title": "Keep factuality separate from grammar",
+      "instructions": "Use GRAMMAR_ERROR, CLEAR, or UNCLEAR_MEANING. Evaluate sentence clarity and grammar only, not whether the claim is true.",
+      "prompt": "Every AI answer is always correct.",
+      "options": ["GRAMMAR_ERROR", "CLEAR", "UNCLEAR_MEANING"], "answer": "CLEAR",
+      "rationale": "The sentence is grammatically clear. Its factual claim is unreliable, but this task explicitly separates factuality from grammar; a factuality rubric would assess it differently.",
+      "review_prompt": "Did you stay within the assigned evaluation dimension?"
+    }
+  ]
+}
