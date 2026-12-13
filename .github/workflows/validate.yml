@@ -21,4 +21,5 @@ jobs:
         with:
           python-version: '3.12'
       - run: python validate.py
+      - run: python -m unittest test_validation.py -v
       - run: node test_practice.cjs
