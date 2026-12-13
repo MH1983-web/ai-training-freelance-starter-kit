@@ -36,6 +36,8 @@ assert.match(get("task-count").textContent, /1 of 12/);
 submit();
 assert.match(get("status").textContent, /Choose one answer/);
 assert.equal(get("submit").disabled, false);
+get("next").listeners.click();
+assert.match(get("task-count").textContent, /1 of 12/);
 
 for (let i = 0; i < data.tasks.length; i++) {
   const task = data.tasks[i];
@@ -49,6 +51,16 @@ for (let i = 0; i < data.tasks.length; i++) {
   assert.equal(get("reason").readOnly, true);
   assert.equal(get("next").disabled, true);
   assert.equal(get("feedback-answer").textContent, "Reference label: " + task.answer);
+  // Repeated submit must not duplicate a task; export must distinguish an
+  // attempted task from one whose mandatory self-review is complete.
+  submit();
+  get("export").listeners.click();
+  const partial = JSON.parse(exported);
+  assert.equal(partial.attempted_tasks, i + 1);
+  assert.equal(partial.completed_tasks, i);
+  assert.equal(partial.attempts.length, i + 1);
+  get("next").listeners.click();
+  assert.equal(get("task-count").textContent, `Exercise ${i + 1} of 12`);
   get("reviewed").checked = true;
   get("reviewed").listeners.change();
   assert.equal(get("next").disabled, false);
@@ -59,6 +71,7 @@ assert.equal(get("exercise-form").hidden, true);
 get("export").listeners.click();
 const submission = JSON.parse(exported);
 assert.equal(submission.completed_tasks, 12);
+assert.equal(submission.attempted_tasks, 12);
 assert.equal(submission.attempts.filter(a => a.label_match).length, 11);
 assert.equal(submission.attempts.filter(a => a.self_reviewed).length, 12);
 assert.equal(submission.practice_only, true);
